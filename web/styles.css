@@ -75,7 +75,7 @@ body {
   flex-direction: column;
 }
 
-/* Visually hidden accessible utility */
+/* Visually hidden accessible utility (reveals focusable skip links only) */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -86,6 +86,21 @@ body {
   padding: 0 !important;
   border: 0 !important;
   white-space: nowrap !important;
+}
+
+/* Permanently visually-hidden native file input (never expands on focus/active!) */
+.file-input-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .skip-link:focus-visible {
@@ -358,16 +373,16 @@ body {
   background: rgba(26, 115, 232, 0.08);
 }
 
-/* Page Container */
+/* Page Container (Standardized centered column across all screen sizes) */
 .page-shell {
   flex: 1;
   width: 100%;
-  max-inline-size: 1440px;
+  max-inline-size: 1160px;
   margin-inline: auto;
-  padding: 12px 24px 28px;
+  padding: 12px 24px 32px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 /* Compact Think with Google Editorial Hero */
@@ -439,6 +454,8 @@ body {
   background: var(--surface-blue);
   border: 1px solid rgba(26, 115, 232, 0.14);
   padding: 12px 18px;
+  min-inline-size: 0;
+  overflow: hidden;
   transition: background-color 220ms ease, border-color 220ms ease;
 }
 
@@ -501,12 +518,14 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-inline-size: 0;
 }
 
 .progress-title-row {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
   min-inline-size: 0;
 }
 
@@ -540,6 +559,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  flex: 1;
   min-inline-size: 0;
 }
 
@@ -554,6 +574,9 @@ body {
   margin: 0;
   font-size: 12.5px;
   color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .progress-right {
@@ -686,12 +709,13 @@ progress.conversion-progress::-moz-progress-bar {
   background: var(--google-green);
 }
 
-/* Main Workspace Two-Column Grid */
+/* Standardized Layout: Video Stage Always On Top, Control Center Always Below */
 .workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  display: flex;
+  flex-direction: column;
   gap: 20px;
-  align-items: start;
+  width: 100%;
+  min-inline-size: 0;
 }
 
 /* Stage Column */
@@ -710,6 +734,7 @@ progress.conversion-progress::-moz-progress-bar {
   gap: 12px;
   flex-wrap: wrap;
   padding-inline: 2px;
+  min-inline-size: 0;
 }
 
 .stage-heading-group {
@@ -717,6 +742,7 @@ progress.conversion-progress::-moz-progress-bar {
   align-items: center;
   gap: 10px;
   min-inline-size: 0;
+  flex: 1 1 260px;
 }
 
 .stage-heading-group h2 {
@@ -728,6 +754,7 @@ progress.conversion-progress::-moz-progress-bar {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-inline-size: 0;
 }
 
 .source-chip {
@@ -994,17 +1021,24 @@ progress.conversion-progress::-moz-progress-bar {
   font-variant-numeric: tabular-nums;
 }
 
-/* Right Column: Think with Google Rounded Cards */
+/* Control Center Below Video: Symmetrical 3-Card Think with Google Deck */
 .controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+  min-inline-size: 0;
 }
 
 .panel-card {
   padding: 18px;
   border-radius: var(--radius-card);
   border: 1px solid transparent;
+  min-inline-size: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .panel-card-blue {
@@ -1039,14 +1073,21 @@ progress.conversion-progress::-moz-progress-bar {
 
 /* Upload Dropzone inside Blue Card */
 .upload-dropzone {
+  position: relative;
+  flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 16px;
   border-radius: 14px;
   border: 1.5px dashed rgba(26, 115, 232, 0.45);
   background: var(--surface-page);
   cursor: pointer;
+  overflow: hidden;
+  min-inline-size: 0;
   transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
@@ -1093,27 +1134,46 @@ progress.conversion-progress::-moz-progress-bar {
 }
 
 .mini-status {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 11px;
-  border-radius: var(--radius-pill);
+  padding: 8px 12px;
+  border-radius: 12px;
   background: var(--surface-page);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-primary);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
 }
 
 .mini-status-dot {
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--google-blue);
 }
 
+.mini-status-text {
+  min-inline-size: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .mini-status.is-done .mini-status-dot {
   background: var(--google-green);
+}
+
+.export-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
 .error-banner {
@@ -1408,8 +1468,8 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-@media (max-width: 1060px) {
-  .workspace {
+@media (max-width: 960px) {
+  .controls-panel {
     grid-template-columns: 1fr;
   }
 
@@ -1419,7 +1479,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .viewport-shell {
-    min-block-size: min(50dvh, 440px);
+    min-block-size: min(48dvh, 420px);
   }
 }
 

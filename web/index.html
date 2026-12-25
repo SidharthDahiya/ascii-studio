@@ -343,7 +343,7 @@
               type="file"
               id="video-upload"
               accept="video/*"
-              class="visually-hidden"
+              class="file-input-hidden"
             >
             <span class="upload-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -361,7 +361,7 @@
           <!-- Compact inline upload status inside source card -->
           <div class="mini-status" id="mini-upload-status" hidden>
             <span class="mini-status-dot" aria-hidden="true"></span>
-            <span id="mini-upload-text">Converting to ASCII&hellip;</span>
+            <span class="mini-status-text" id="mini-upload-text">Converting to ASCII&hellip;</span>
           </div>
 
           <p class="error-banner" id="upload-error" role="alert" hidden></p>
@@ -471,6 +471,10 @@
                 <span id="copy-label">Copy text</span>
               </button>
             </div>
+
+            <p class="export-hint">
+              Records live canvas directly to video on your device, or captures a high-DPI PNG / plaintext ASCII frame.
+            </p>
           </div>
         </section>
       </aside>

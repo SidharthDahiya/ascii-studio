@@ -265,6 +265,7 @@
     progressPercent.textContent = `${clamped}%`;
     progressHeadline.textContent = headline;
     progressSub.textContent = sub;
+    progressSub.title = sub;
 
     if (stage) {
       setStepStates(stage);
@@ -284,9 +285,11 @@
 
     miniUploadStatus.hidden = isError;
     miniUploadStatus.classList.toggle('is-done', isComplete);
-    miniUploadText.textContent = isComplete
-      ? `Converted ${state.sourceName} to ASCII`
+    const miniMsg = isComplete
+      ? `Converted ${state.sourceName}`
       : `Converting to ASCII (${clamped}%)…`;
+    miniUploadText.textContent = miniMsg;
+    miniUploadText.title = miniMsg;
   }
 
   // --- Slider CSS Custom Property Sync (per Modern Web Guidance slider guide) ---
@@ -818,6 +821,7 @@
 
     if (isSample) {
       stageTitle.textContent = 'Sample Showcase';
+      stageTitle.removeAttribute('title');
       sourceBadge.textContent = 'Sample Video';
       sourceBadge.classList.remove('is-custom');
       state.lo = SAMPLE_CALIBRATION.lo;
@@ -831,6 +835,7 @@
       setProgressBanner({ mode: 'idle' });
     } else {
       stageTitle.textContent = name;
+      stageTitle.title = name;
       sourceBadge.textContent = 'Custom Upload';
       sourceBadge.classList.add('is-custom');
       setProgressBanner({
