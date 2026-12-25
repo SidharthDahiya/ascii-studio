@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>ASCII Studio — Instant Online Video to ASCII Converter</title>
+  <meta name="description" content="Convert any video to crisp real-time ASCII art instantly in your browser, with a live sample showcase, customizable styles, split comparison, and export.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#stage-title" class="skip-link visually-hidden">Skip to ASCII preview</a>
+
+  <!-- Think with Google–inspired crisp white sticky header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="ASCII Studio home">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#FFFFFF"/>
+          <rect x="1" y="1" width="62" height="62" rx="17" stroke="#DADCE0" stroke-width="2"/>
+          <rect x="15" y="13" width="8" height="8" rx="2.5" fill="#4285F4"/>
+          <rect x="15" y="23" width="8" height="8" rx="2.5" fill="#4285F4"/>
+          <rect x="15" y="33" width="8" height="8" rx="2.5" fill="#1A73E8"/>
+          <rect x="15" y="43" width="8" height="8" rx="2.5" fill="#34A853"/>
+          <rect x="25.5" y="18" width="8" height="8" rx="3" fill="#4285F4"/>
+          <rect x="25.5" y="28" width="8" height="8" rx="4" fill="#202124"/>
+          <rect x="25.5" y="38" width="8" height="8" rx="3" fill="#34A853"/>
+          <rect x="36" y="23" width="8" height="8" rx="4" fill="#EA4335"/>
+          <rect x="36" y="33" width="8" height="8" rx="4" fill="#FBBC04"/>
+          <circle cx="50.5" cy="32" r="4.2" fill="#EA4335"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">ASCII</span>
+          <span class="brand-subtitle">Studio</span>
+        </span>
+      </a>
+
+      <!-- Think with Google pill-track navigation -->
+      <nav class="nav-pill-track" aria-label="Primary studio modes">
+        <button type="button" class="nav-pill is-active" id="nav-sample">
+          Sample Showcase
+        </button>
+        <button type="button" class="nav-pill" id="nav-compare">
+          Split Compare
+        </button>
+        <button type="button" class="nav-pill" id="nav-replay">
+          Replay Intro
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="privacy-chip">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <span>100% Local</span>
+        </span>
+        <button type="button" class="btn btn-google-primary" id="btn-header-upload">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Upload video</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <!-- Compact Think with Google Editorial Intro -->
+    <section class="hero-intro" aria-labelledby="hero-heading">
+      <div class="hero-eyebrow">
+        <span class="ramp-dots" aria-hidden="true">
+          <span class="ramp-1"></span>
+          <span class="ramp-2"></span>
+          <span class="ramp-3"></span>
+          <span class="ramp-4"></span>
+        </span>
+        <span>Instant Browser Engine &middot; Powered by HTML5 Canvas</span>
+      </div>
+      <h1 id="hero-heading">Turn any video into live ASCII art</h1>
+      <p class="hero-sub">
+        Explore the live sample showcase below, or upload any video for instant, private on-device ASCII conversion.
+      </p>
+    </section>
+
+    <!-- Signature Think with Google Pill Banner (doubles as live Upload & ASCII Conversion Progress Bar!) -->
+    <section class="status-banner" id="status-banner" aria-label="Upload and conversion status">
+      <!-- Default Showcase CTA View -->
+      <div class="banner-idle" id="banner-idle">
+        <div class="banner-left">
+          <span class="banner-icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+              <rect x="13" y="12" width="8.5" height="8.5" rx="2.5" fill="#4285F4"/>
+              <rect x="13" y="22.5" width="8.5" height="8.5" rx="2.5" fill="#4285F4"/>
+              <rect x="13" y="33" width="8.5" height="8.5" rx="2.5" fill="#1A73E8"/>
+              <rect x="13" y="43.5" width="8.5" height="8.5" rx="2.5" fill="#34A853"/>
+              <rect x="24" y="17.25" width="8.5" height="8.5" rx="3" fill="#4285F4"/>
+              <rect x="24" y="27.75" width="8.5" height="8.5" rx="4.25" fill="#202124"/>
+              <rect x="24" y="38.25" width="8.5" height="8.5" rx="3" fill="#34A853"/>
+              <rect x="35" y="22.5" width="8.5" height="8.5" rx="4.25" fill="#EA4335"/>
+              <rect x="35" y="33" width="8.5" height="8.5" rx="4.25" fill="#FBBC04"/>
+              <circle cx="50.5" cy="32" r="4.5" fill="#EA4335"/>
+            </svg>
+          </span>
+          <p class="banner-message">
+            <strong>Live sample preview</strong> &mdash; drop any MP4, MOV, or WebM anywhere on this page to convert your own video to ASCII.
+          </p>
+        </div>
+        <button type="button" class="btn btn-google-primary btn-sm-pill" id="btn-banner-upload">
+          Choose video
+        </button>
+      </div>
+
+      <!-- Active Upload & Conversion Progress View -->
+      <div class="banner-progress" id="banner-progress" hidden>
+        <div class="progress-header">
+          <div class="progress-title-row">
+            <span class="progress-badge" id="progress-badge" aria-hidden="true">
+              <svg id="progress-icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg id="progress-icon-spin" class="spin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <svg id="progress-icon-error" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+              </svg>
+            </span>
+            <div class="progress-copy">
+              <label for="conversion-progress" class="progress-headline" id="progress-headline">
+                Video uploaded successfully &mdash; Converting to ASCII&hellip;
+              </label>
+              <p class="progress-sub" id="progress-sub">
+                Reading frames and calibrating contrast
+              </p>
+            </div>
+          </div>
+
+          <div class="progress-right">
+            <span class="progress-percent" id="progress-percent">0%</span>
+            <button type="button" class="icon-dismiss-btn" id="btn-dismiss-progress" aria-label="Dismiss conversion status" hidden>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <progress id="conversion-progress" class="conversion-progress" max="100" value="0"></progress>
+
+        <ol class="pipeline-steps" aria-label="Conversion steps">
+          <li class="pipeline-step" id="step-upload">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span>Upload successful</span>
+          </li>
+          <li class="pipeline-step" id="step-analyze">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span>Analyzing frames</span>
+          </li>
+          <li class="pipeline-step" id="step-convert">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span>Converting to ASCII</span>
+          </li>
+          <li class="pipeline-step" id="step-ready">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span>Ready to play</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Google Editorial Studio Workspace -->
+    <div class="workspace">
+      <main class="stage-column">
+        <div class="stage-bar">
+          <div class="stage-heading-group">
+            <h2 id="stage-title" tabindex="-1">Sample Showcase</h2>
+            <span class="source-chip" id="source-badge">Sample Video</span>
+          </div>
+          <div class="telemetry" id="telemetry" aria-label="Output metrics">
+            <span id="metric-grid">140 &times; 56</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span id="metric-fps">60 FPS</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span id="metric-cells">7,840 cells</span>
+          </div>
+        </div>
+
+        <!-- Component-specific dark cinema frame for maximum ASCII contrast -->
+        <section class="viewport-shell" id="viewport-shell" aria-label="ASCII video viewport">
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas
+              id="ascii-canvas"
+              role="img"
+              aria-label="Live ASCII art video preview"
+            ></canvas>
+
+            <!-- Split Before / After Wipe Handle -->
+            <div
+              id="split-handle"
+              class="split-handle"
+              role="slider"
+              tabindex="0"
+              aria-label="Original vs ASCII split position"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              hidden
+            >
+              <span class="split-label split-label-left" aria-hidden="true">ORIGINAL</span>
+              <span class="split-knob" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </span>
+              <span class="split-label split-label-right" aria-hidden="true">ASCII</span>
+            </div>
+          </div>
+
+          <video
+            id="source-video"
+            class="source-video-hidden"
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+
+          <!-- Floating Stage Indicator (Scatter Intro / Recording) -->
+          <div class="stage-overlay-pill" id="stage-pill" hidden>
+            <span class="rec-dot" id="stage-pill-dot" aria-hidden="true"></span>
+            <span id="stage-pill-text">SCATTER INTRO</span>
+          </div>
+
+          <!-- Drag & Drop Overlay -->
+          <div class="drop-overlay" id="drop-overlay" hidden>
+            <div class="drop-overlay-inner">
+              <div class="drop-icon-circle" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-overlay-title">Drop your video to convert to ASCII</p>
+              <p class="drop-overlay-sub">MP4, MOV, or WebM &mdash; processed instantly in your browser</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Think with Google Floating Pill Transport Bar -->
+        <div class="transport-bar">
+          <div class="transport-group">
+            <button type="button" class="btn btn-pill-surface" id="btn-play-pause">
+              <svg id="icon-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+              </svg>
+              <svg id="icon-play" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" hidden>
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <span id="play-pause-label">Pause</span>
+            </button>
+
+            <button type="button" class="btn btn-pill-surface" id="btn-replay-intro">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              <span>Replay Intro</span>
+            </button>
+          </div>
+
+          <div class="scrubber-wrap">
+            <label for="seek-slider" class="visually-hidden">Video timeline</label>
+            <input
+              type="range"
+              id="seek-slider"
+              class="seek-slider"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+            >
+            <span class="timecode" id="timecode">00:00 / 00:00</span>
+          </div>
+
+          <div class="transport-group">
+            <button type="button" class="btn btn-icon-circle" id="btn-mute" aria-label="Unmute video audio">
+              <svg id="icon-muted" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+              <svg id="icon-unmuted" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+
+            <button type="button" class="btn btn-pill-surface" id="btn-compare" aria-pressed="false">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="12" y1="3" x2="12" y2="21"/>
+              </svg>
+              <span>Compare</span>
+            </button>
+
+            <button type="button" class="btn btn-icon-circle" id="btn-fullscreen" aria-label="Toggle fullscreen">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Column: Think with Google Rounded Editorial Cards -->
+      <aside class="controls-panel" aria-label="ASCII studio controls">
+        <!-- Video Source Card (#E8F0FE Think with Google tinted card) -->
+        <section class="panel-card panel-card-blue">
+          <div class="section-head">
+            <h3>Video source</h3>
+            <button type="button" class="link-btn" id="btn-panel-sample">Use sample</button>
+          </div>
+
+          <label for="video-upload" class="upload-dropzone" id="upload-dropzone">
+            <input
+              type="file"
+              id="video-upload"
+              accept="video/*"
+              class="visually-hidden"
+            >
+            <span class="upload-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </span>
+            <span class="upload-copy">
+              <strong>Upload or drop a video</strong>
+              <span>MP4, MOV, WebM &middot; instant local ASCII</span>
+            </span>
+          </label>
+
+          <!-- Compact inline upload status inside source card -->
+          <div class="mini-status" id="mini-upload-status" hidden>
+            <span class="mini-status-dot" aria-hidden="true"></span>
+            <span id="mini-upload-text">Converting to ASCII&hellip;</span>
+          </div>
+
+          <p class="error-banner" id="upload-error" role="alert" hidden></p>
+        </section>
+
+        <!-- ASCII Engine Card (#F8F9FA Think with Google neutral card) -->
+        <section class="panel-card panel-card-gray">
+          <div class="section-head">
+            <h3>ASCII engine</h3>
+            <button type="button" class="link-btn" id="btn-reset">Reset preset</button>
+          </div>
+
+          <div class="control-stack">
+            <div class="field">
+              <div class="field-row">
+                <label for="cols-slider">Resolution</label>
+                <output for="cols-slider" id="cols-value">140 cols</output>
+              </div>
+              <input type="range" id="cols-slider" min="60" max="200" step="2" value="140">
+            </div>
+
+            <div class="field">
+              <label for="charset-select">Character ramp</label>
+              <select id="charset-select">
+                <option value="classic" selected>Classic &nbsp; .:-=+*#%@</option>
+                <option value="detailed">High Detail (68 glyphs)</option>
+                <option value="blocks">Shaded Blocks &nbsp; ░▒▓█</option>
+                <option value="binary">Binary Matrix &nbsp; 01</option>
+                <option value="minimal">Minimal &nbsp; .:+@#</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="theme-select">Color style</label>
+              <select id="theme-select">
+                <option value="white" selected>Classic White</option>
+                <option value="color">Original Video Color</option>
+                <option value="matrix">Matrix Phosphor Green</option>
+                <option value="amber">Warm Amber CRT</option>
+                <option value="paper">Inverted Paper</option>
+              </select>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <div class="field-row">
+                  <label for="contrast-slider">Contrast</label>
+                  <output for="contrast-slider" id="contrast-value">1.00&times;</output>
+                </div>
+                <input type="range" id="contrast-slider" min="0.5" max="2.2" step="0.05" value="1.0">
+              </div>
+
+              <div class="field">
+                <div class="field-row">
+                  <label for="brightness-slider">Brightness</label>
+                  <output for="brightness-slider" id="brightness-value">0</output>
+                </div>
+                <input type="range" id="brightness-slider" min="-60" max="60" step="2" value="0">
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="check-label" for="chk-autocrop">
+                <input type="checkbox" id="chk-autocrop" checked>
+                <span>Auto-crop black letterbox bars</span>
+              </label>
+
+              <label class="check-label" for="chk-intro">
+                <input type="checkbox" id="chk-intro" checked>
+                <span>2.5s scatter particle intro on load</span>
+              </label>
+
+              <label class="check-label" for="chk-invert">
+                <input type="checkbox" id="chk-invert">
+                <span>Invert brightness mapping</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Export Card (Clean White Bordered Google Card) -->
+        <section class="panel-card panel-card-white">
+          <div class="section-head">
+            <h3>Export</h3>
+          </div>
+
+          <div class="export-stack">
+            <button type="button" class="btn btn-record-pill" id="btn-record">
+              <span class="rec-indicator" aria-hidden="true"></span>
+              <span id="record-label">Record ASCII video</span>
+            </button>
+
+            <div class="export-row">
+              <button type="button" class="btn btn-google-outlined" id="btn-snapshot">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span>Save PNG</span>
+              </button>
+
+              <button type="button" class="btn btn-google-outlined" id="btn-copy-text">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-label">Copy text</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Think with Google Soft Gray Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="13" y="12" width="8.5" height="8.5" rx="2.5" fill="#4285F4"/>
+          <rect x="13" y="22.5" width="8.5" height="8.5" rx="2.5" fill="#4285F4"/>
+          <rect x="13" y="33" width="8.5" height="8.5" rx="2.5" fill="#1A73E8"/>
+          <rect x="13" y="43.5" width="8.5" height="8.5" rx="2.5" fill="#34A853"/>
+          <rect x="24" y="17.25" width="8.5" height="8.5" rx="3" fill="#4285F4"/>
+          <rect x="24" y="27.75" width="8.5" height="8.5" rx="4.25" fill="#202124"/>
+          <rect x="24" y="38.25" width="8.5" height="8.5" rx="3" fill="#34A853"/>
+          <rect x="35" y="22.5" width="8.5" height="8.5" rx="4.25" fill="#EA4335"/>
+          <rect x="35" y="33" width="8.5" height="8.5" rx="4.25" fill="#FBBC04"/>
+          <circle cx="50.5" cy="32" r="4.5" fill="#EA4335"/>
+        </svg>
+        <span>ASCII Studio &mdash; 100% private on-device video processing</span>
+      </div>
+      <p class="footer-shortcuts">
+        Shortcuts:
+        <kbd>Space</kbd> Play/Pause
+        <span aria-hidden="true">&middot;</span>
+        <kbd>R</kbd> Replay Intro
+        <span aria-hidden="true">&middot;</span>
+        <kbd>C</kbd> Split Compare
+        <span aria-hidden="true">&middot;</span>
+        <kbd>F</kbd> Fullscreen
+      </p>
+    </div>
+  </footer>
+
+  <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
