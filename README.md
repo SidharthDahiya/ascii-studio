@@ -10,7 +10,7 @@ Convert any video into crisp, real-time ASCII art directly in your browser — w
 - **Multi-Stage Upload & Conversion Progress**: Live progress bar and step tracker (`Upload successful` → `Analyzing frames` → `Converting to ASCII` → `Ready to play`) with automatic black-bar detection and 5th–95th percentile contrast calibration.
 - **Live ASCII Engine**:
   - Adjustable resolution (`60`–`200` columns), contrast, brightness, auto-crop, scatter intro, and luminance invert.
-  - 5 character ramps (`Classic .:-=+*#%@`, `High Detail`, `Shaded Blocks`, `Binary Matrix`, `Minimal`).
+  - 4 character ramps (`Classic .:-=+*#%@`, `Shaded Blocks`, `Binary Matrix`, `Minimal`).
   - 5 color styles (`Classic White`, `Original Video Color`, `Matrix Phosphor Green`, `Warm Amber CRT`, `Inverted Paper`).
 - **Original vs ASCII Split Compare**: Interactive wipe slider (`C` key) to compare the source video side-by-side with the live ASCII output.
 - **Export Suite**: Record & download ASCII video (`.mp4`/`.webm`), save high-DPI PNG snapshots, or copy the current ASCII frame as plain text.

@@ -21,7 +21,6 @@
 
   const CHARSETS = {
     classic: ' .:-=+*#%@',
-    detailed: " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
     blocks: ' ░▒▓█',
     binary: ' 01',
     minimal: ' .:+@#',
