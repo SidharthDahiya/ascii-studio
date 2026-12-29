@@ -1,4 +1,9 @@
-# ASCII Studio — Instant Online Video-to-ASCII Converter
+<p align="center">
+  <img src="web/favicon.svg" alt="ASCII Studio Logo" width="160" height="160" />
+</p>
+
+<h1 align="center">ASCII Studio</h1>
+<p align="center"><i>Instant Online Video-to-ASCII Converter — Turn any video into crisp, customizable real-time ASCII art directly in your browser.</i></p>
 
 **Live App:** https://ascii-studio-574075533538.asia-south1.run.app
 
