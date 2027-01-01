@@ -5,7 +5,7 @@
 <h1 align="center">ASCII Studio</h1>
 <p align="center"><i>Instant Online Video-to-ASCII Converter — Turn any video into crisp, customizable real-time ASCII art directly in your browser.</i></p>
 
-**Live App:** https://ascii-studio-574075533538.asia-south1.run.app
+**Live App:** https://ascii-studio-app.web.app
 
 Convert any video into crisp, real-time ASCII art directly in your browser — with a live sample showcase, 2.5-second scatter-particle intro animation, side-by-side split comparison, live style controls, and video/PNG/text export. Includes an optional native Python/Pygame desktop player.
 
@@ -41,13 +41,11 @@ python ascii.py
 
 Desktop controls: `Space` Play/Pause · `R` Replay Intro · `F` Fullscreen · `Esc` Quit.
 
-## Deploy to Google Cloud Run
+## Deploy to Firebase Hosting
 
-The `web/` static site is packaged with a lightweight Nginx `Dockerfile` supporting HTTP byte-range (`206`) video streaming:
+Build the static `dist/` bundle and deploy to Google Cloud's Firebase Hosting CDN:
 
 ```bash
-gcloud run deploy ascii-studio \
-  --source . \
-  --region asia-south1 \
-  --allow-unauthenticated
+python3 scripts/build_static_site.py
+npx -y firebase-tools@latest deploy --only hosting --non-interactive
 ```

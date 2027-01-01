@@ -1,9 +1,13 @@
 .git/
 .gitignore
+.firebase/
+.firebaserc
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
+dist/
+firebase.json
 README.md
 ascii.py
 eyes.mp4
@@ -11,3 +15,4 @@ requirements.txt
 run.sh
 serve.py
 serve.sh
+tests/
